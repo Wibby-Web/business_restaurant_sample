@@ -1,25 +1,22 @@
 # Decap CMS configuration for Maple Dine.
 #
-# Local editing (no GitHub login needed):
-#   1. npm run dev
-#   2. npm run cms          (starts decap-server on http://localhost:8081)
-#   3. open http://localhost:4321/business_restaurant_sample/admin/
+# Authentication: GitHub OAuth via the OAuth proxy Worker in decap-auth/.
+# Deploy that Worker, create a GitHub OAuth App, and replace the base_url
+# placeholder below. Full steps: docs/DECAP_CMS.md.
 #
-# Production editing:
-#   Replace the placeholder base_url below with your deployed OAuth proxy URL
-#   (see docs/DECAP_CMS.md). The GitHub OAuth App's callback URL must be
-#   https://<your-worker-url>/callback.
+# Local editing without GitHub login is disabled on purpose. To opt in for
+# development, temporarily add `local_backend: true` and run `npm run cms`.
 
 backend:
   name: github
   repo: Wibby-Web/business_restaurant_sample
   branch: develop
+  # Always send the production site id to the OAuth proxy, including from localhost.
+  # The Worker allowlist (ALLOWED_SITE_IDS) checks this value.
+  site_domain: wibby-web.github.io
   # TODO: replace with your deployed Worker URL, e.g. https://decap-oauth.<subdomain>.workers.dev
   base_url: https://REPLACE-ME.workers.dev
   auth_endpoint: auth
-
-# Ignored on the live site; only used on localhost when `npm run cms` is running.
-local_backend: true
 
 # Uploads go to public/images/menu/ and are referenced as /images/menu/<file>.
 # src/lib/url.ts (mediaUrl) prefixes the GitHub Pages base path at render time.

@@ -10,9 +10,11 @@
  *   GITHUB_CLIENT_ID
  *   GITHUB_CLIENT_SECRET
  *
- * Optional plaintext variable (wrangler.toml):
+ * Optional plaintext variables (wrangler.toml):
  *   ALLOWED_SITE_IDS  comma-separated hostnames allowed to use this proxy,
  *                     default "wibby-web.github.io"
+ *   ALLOWED_ORIGINS   comma-separated browser origins allowed to receive the
+ *                     token, default includes production and localhost:4321
  */
 
 const GITHUB_AUTHORIZE_URL = 'https://github.com/login/oauth/authorize';
@@ -24,6 +26,13 @@ const getAllowedSiteIds = (env) =>
   (env.ALLOWED_SITE_IDS || 'wibby-web.github.io')
     .split(',')
     .map((value) => value.trim())
+    .filter(Boolean);
+
+const getAllowedOrigins = (env) =>
+  (env.ALLOWED_ORIGINS ||
+    'https://wibby-web.github.io,http://localhost:4321,http://127.0.0.1:4321')
+    .split(',')
+    .map((value) => value.trim().replace(/\/$/, ''))
     .filter(Boolean);
 
 const jsonForScript = (value) =>
@@ -49,10 +58,14 @@ const clearCookieHeader = () =>
 /**
  * Popup page implementing Decap CMS's handshake:
  *   1. popup posts "authorizing:github" to the opener (the CMS page)
- *   2. CMS replies with the same message
- *   3. popup posts "authorization:github:success:{...}" to the CMS
+ *   2. CMS replies with the same message (event.origin identifies the opener)
+ *   3. popup checks that opener origin is allowed, then posts
+ *      "authorization:github:success:{...}" to it
+ *
+ * Supporting multiple allowed origins lets GitHub OAuth work both on the
+ * deployed site and from `http://localhost:4321` in development.
  */
-const authResultPage = ({ origin, token, error }) => {
+const authResultPage = ({ env, token, error }) => {
   const message = error
     ? `authorization:github:error:${JSON.stringify({ message: error })}`
     : `authorization:github:success:${JSON.stringify({ token })}`;
@@ -60,17 +73,18 @@ const authResultPage = ({ origin, token, error }) => {
   const script = `
 (() => {
   var handshake = 'authorizing:github';
-  var expectedOrigin = ${jsonForScript(origin)};
+  var allowedOrigins = ${jsonForScript(getAllowedOrigins(env))};
   var result = ${jsonForScript(message)};
 
   function receiveMessage(event) {
-    if (event.origin !== expectedOrigin || event.data !== handshake) return;
+    if (event.data !== handshake) return;
+    if (allowedOrigins.indexOf(event.origin) === -1) return;
     window.removeEventListener('message', receiveMessage, false);
-    window.opener.postMessage(result, expectedOrigin);
+    if (window.opener) window.opener.postMessage(result, event.origin);
   }
 
   window.addEventListener('message', receiveMessage, false);
-  if (window.opener) window.opener.postMessage(handshake, expectedOrigin);
+  if (window.opener) window.opener.postMessage(handshake, '*');
 })();
 `;
 
@@ -98,7 +112,6 @@ const handleAuth = (url, env) => {
     });
   }
 
-  const origin = `https://${siteId}`;
   const state = crypto.randomUUID().replaceAll('-', '');
   const redirectUri = new URL('/callback', url).toString();
 
@@ -110,9 +123,8 @@ const handleAuth = (url, env) => {
     allow_signup: 'true',
   });
 
-  const cookieValue = encodeURIComponent(JSON.stringify({ state, origin }));
   const cookie =
-    `${OAUTH_COOKIE}=${cookieValue}; HttpOnly; Secure; SameSite=Lax; ` +
+    `${OAUTH_COOKIE}=${state}; HttpOnly; Secure; SameSite=Lax; ` +
     `Path=${COOKIE_PATH}; Max-Age=600`;
 
   return new Response(null, {
@@ -128,32 +140,24 @@ const handleAuth = (url, env) => {
 const handleCallback = async (request, url, env) => {
   const cookieHeader = request.headers.get('Cookie') || '';
   const match = cookieHeader.match(new RegExp(`(?:^|;\\s*)${OAUTH_COOKIE}=([^;]+)`));
-
-  let saved;
-  try {
-    saved = match ? JSON.parse(decodeURIComponent(match[1])) : null;
-  } catch {
-    saved = null;
-  }
+  const savedState = match ? decodeURIComponent(match[1]) : null;
 
   const code = url.searchParams.get('code');
   const state = url.searchParams.get('state');
 
-  if (!saved || !saved.origin || !state || saved.state !== state) {
+  if (!savedState || !state || savedState !== state) {
     return htmlResponse('Invalid or expired OAuth state. Please close this window and try again.', 400, {
       'Set-Cookie': clearCookieHeader(),
     });
   }
 
-  const origin = saved.origin;
-
   if (!code) {
-    return authResultPage({ origin, error: 'Missing authorization code' });
+    return authResultPage({ env, error: 'Missing authorization code' });
   }
 
   if (!env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
     return authResultPage({
-      origin,
+      env,
       error: 'OAuth proxy is not configured (missing GitHub credentials)',
     });
   }
@@ -175,7 +179,7 @@ const handleCallback = async (request, url, env) => {
       }),
     });
   } catch {
-    return authResultPage({ origin, error: 'Failed to contact GitHub' });
+    return authResultPage({ env, error: 'Failed to contact GitHub' });
   }
 
   let data = null;
@@ -187,10 +191,10 @@ const handleCallback = async (request, url, env) => {
 
   if (!tokenResponse.ok || !data || !data.access_token) {
     const detail = data?.error_description || data?.error || `GitHub token exchange failed (${tokenResponse.status})`;
-    return authResultPage({ origin, error: detail });
+    return authResultPage({ env, error: detail });
   }
 
-  return authResultPage({ origin, token: data.access_token });
+  return authResultPage({ env, token: data.access_token });
 };
 
 export default {

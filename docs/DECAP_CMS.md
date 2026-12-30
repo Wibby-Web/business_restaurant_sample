@@ -6,25 +6,18 @@
 - 編輯內容：`src/content/menu/en.json` 與 `src/content/menu/fr.json`
 - 上傳圖片：`public/images/menu/`（網站會自動加上部署子路徑）
 
-## 本地編輯（不需要 GitHub 登入）
+## 認證方式：GitHub OAuth
 
-在兩個終端機分別執行：
+CMS 的 `backend.name` 是 `github`，登入與儲存都透過 GitHub OAuth 和 GitHub API。
+`local_backend` 已移除，因此本機和線上都會使用 GitHub OAuth。
 
-```sh
-npm run dev
-npm run cms
-```
-
-`npm run cms` 會啟動 Decap 本地代理（port 8081），它會直接修改專案裡的檔案（不會 commit）。
-
-打開：`http://localhost:4321/business_restaurant_sample/admin/`
-
-編輯完成後用 git commit / push 到 `develop`，GitHub Actions 會重新部署網站。
-
-## 線上編輯（GitHub 登入）
-
-GitHub Pages 是靜態網站，無法保存 OAuth 的 Client Secret，所以線上編輯需要一個小小的 OAuth proxy。
+GitHub Pages 是靜態網站，無法保存 OAuth 的 Client Secret，所以需要一個小小的 OAuth proxy。
 本專案已附一個可部署到 Cloudflare Workers 的版本：`decap-auth/`。
+
+本機開發時（`http://localhost:4321/business_restaurant_sample/admin/`）也會用同一個 GitHub OAuth：
+`config.yml` 的 `backend.site_domain` 固定傳 `wibby-web.github.io` 給 Worker，而
+`decap-auth/wrangler.toml` 的 `ALLOWED_ORIGINS` 預設包含 `http://localhost:4321`。
+若 dev server 不是 4321 port，修改 `ALLOWED_ORIGINS` 後再 `npx wrangler deploy`。
 
 ### 1. 部署 OAuth proxy Worker
 

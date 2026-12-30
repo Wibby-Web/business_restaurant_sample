@@ -9,5 +9,9 @@ compatibility_date = "2026-12-30"
 
 [vars]
 # Comma-separated hostnames that are allowed to start the OAuth flow.
-# This must match Decap's `site_id` (the website hostname, not the repo/page path).
+# This must match Decap's `site_id` (see backend.site_domain in config.yml).
 ALLOWED_SITE_IDS = "wibby-web.github.io"
+# Browser origins allowed to receive the OAuth token after the popup handshake.
+# Keep localhost entries only if you use GitHub login from local dev;
+# adjust the port if your dev server is not on 4321.
+ALLOWED_ORIGINS = "https://wibby-web.github.io,http://localhost:4321,http://127.0.0.1:4321"
