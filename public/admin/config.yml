@@ -1,0 +1,92 @@
+# Decap CMS configuration for Maple Dine.
+#
+# Local editing (no GitHub login needed):
+#   1. npm run dev
+#   2. npm run cms          (starts decap-server on http://localhost:8081)
+#   3. open http://localhost:4321/business_restaurant_sample/admin/
+#
+# Production editing:
+#   Replace the placeholder base_url below with your deployed OAuth proxy URL
+#   (see docs/DECAP_CMS.md). The GitHub OAuth App's callback URL must be
+#   https://<your-worker-url>/callback.
+
+backend:
+  name: github
+  repo: Wibby-Web/business_restaurant_sample
+  branch: develop
+  # TODO: replace with your deployed Worker URL, e.g. https://decap-oauth.<subdomain>.workers.dev
+  base_url: https://REPLACE-ME.workers.dev
+  auth_endpoint: auth
+
+# Ignored on the live site; only used on localhost when `npm run cms` is running.
+local_backend: true
+
+# Uploads go to public/images/menu/ and are referenced as /images/menu/<file>.
+# src/lib/url.ts (mediaUrl) prefixes the GitHub Pages base path at render time.
+media_folder: public/images/menu
+public_folder: /images/menu
+
+collections:
+  - name: menu
+    label: Menu
+    files:
+      - name: menu-en
+        label: Menu (English)
+        file: src/content/menu/en.json
+        fields:
+          - name: items
+            label: Menu items
+            label_singular: Menu item
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - name: title
+                label: Title
+                widget: string
+              - name: description
+                label: Description
+                widget: text
+              - name: price
+                label: Price
+                widget: string
+                hint: 'Include the currency symbol, e.g. $14.'
+              - name: rating
+                label: Rating (1-5)
+                widget: number
+                value_type: int
+                min: 1
+                max: 5
+                default: 5
+              - name: image
+                label: Image
+                widget: image
+      - name: menu-fr
+        label: Menu (Français)
+        file: src/content/menu/fr.json
+        fields:
+          - name: items
+            label: Menu items
+            label_singular: Menu item
+            widget: list
+            summary: '{{fields.title}}'
+            fields:
+              - name: title
+                label: Titre
+                widget: string
+              - name: description
+                label: Description
+                widget: text
+              - name: price
+                label: Prix
+                widget: string
+                hint: 'Indiquez le symbole monétaire, p. ex. 14$.'
+              - name: rating
+                label: Note (1-5)
+                widget: number
+                value_type: int
+                min: 1
+                max: 5
+                default: 5
+              - name: image
+                label: Image
+                widget: image

@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "cms": "npx --yes decap-server@3.11.6"
   },
   "dependencies": {
     "@astrojs/react": "^5.0.0",

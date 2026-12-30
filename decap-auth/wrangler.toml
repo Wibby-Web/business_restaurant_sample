@@ -1,0 +1,13 @@
+# Cloudflare Worker that provides GitHub OAuth for Decap CMS.
+# Deploy with:  cd decap-auth && npx wrangler deploy
+# Set secrets with:
+#   npx wrangler secret put GITHUB_CLIENT_ID
+#   npx wrangler secret put GITHUB_CLIENT_SECRET
+name = "decap-oauth"
+main = "src/worker.js"
+compatibility_date = "2026-12-30"
+
+[vars]
+# Comma-separated hostnames that are allowed to start the OAuth flow.
+# This must match Decap's `site_id` (the website hostname, not the repo/page path).
+ALLOWED_SITE_IDS = "wibby-web.github.io"
