@@ -39,50 +39,6 @@ export const fr = {
   'footer.days.friday': 'Vendredi',
   'footer.days.saturday': 'Samedi',
   'footer.days.sunday': 'Dimanche',
-  'menuItems': [
-    {
-      title: 'Poutine Classique',
-      description: 'Un mélange réconfortant de frites croustillantes, fromage en grains frais et sauce chaude.',
-      price: '14$',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1586805608485-add336722759?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Viande Fumée de Montréal',
-      description: 'Empilée sur du pain de seigle avec de la moutarde, servie avec un cornichon à l\'aneth.',
-      price: '18$',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Tourtière Québécoise',
-      description: 'Tourte à la viande épicée traditionnelle cuite avec une croûte feuilletée et beurrée.',
-      price: '22$',
-      rating: 4,
-      image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Sandwich au Bacon de Dos',
-      description: 'D\'épaisses tranches de bacon enrobées de semoule de maïs sur un pain kaiser moelleux.',
-      price: '12$',
-      rating: 4,
-      image: 'https://images.unsplash.com/photo-1611605848036-382aa4335ded?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Saumon Glacé à l\'Érable',
-      description: 'Saumon frais de l\'Atlantique glacé au pur sirop d\'érable canadien et rôti.',
-      price: '28$',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Tartelettes au Beurre',
-      description: 'Garniture douce et fondante cuite dans une croûte feuilletée. Un vrai classique canadien.',
-      price: '8$',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1649239702611-ebee87c0e537?auto=format&fit=crop&q=80&w=600'
-    }
-  ],
   'articles': [
     {
       title: 'Exploration de l\'Héritage Culinaire du Grand Nord',

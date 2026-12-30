@@ -39,50 +39,6 @@ export const en = {
   'footer.days.friday': 'Friday',
   'footer.days.saturday': 'Saturday',
   'footer.days.sunday': 'Sunday',
-  'menuItems': [
-    {
-      title: 'Classic Poutine',
-      description: 'A comforting blend of crispy fries, fresh cheese curds, and rich hot gravy.',
-      price: '$14',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1586805608485-add336722759?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Montreal Smoked Meat',
-      description: 'Stacked high on rye bread with mustard, served alongside a dill pickle.',
-      price: '$18',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Québécois Tourtière',
-      description: 'Traditional spiced meat pie baked crisp with a flaky, buttery crust.',
-      price: '$22',
-      rating: 4,
-      image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Peameal Bacon Sandwich',
-      description: 'Thick slices of cornmeal-crusted back bacon served on a soft kaiser roll.',
-      price: '$12',
-      rating: 4,
-      image: 'https://images.unsplash.com/photo-1611605848036-382aa4335ded?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Maple Glazed Salmon',
-      description: 'Fresh Atlantic salmon glazed with pure Canadian maple syrup and roasted.',
-      price: '$28',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&q=80&w=600'
-    },
-    {
-      title: 'Butter Tarts',
-      description: 'Sweet and gooey filling baked in a flaky pastry shell. A true Canadian classic.',
-      price: '$8',
-      rating: 5,
-      image: 'https://images.unsplash.com/photo-1649239702611-ebee87c0e537?auto=format&fit=crop&q=80&w=600'
-    }
-  ],
   'articles': [
     {
       title: 'Exploring the Great White North\'s Culinary Heritage',

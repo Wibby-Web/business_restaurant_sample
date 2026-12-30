@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { ui } from '../../i18n/ui';
+import { getMenuItems } from '../../lib/menu';
 
 export function getStaticPaths() {
   return [
@@ -12,7 +13,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params;
 const currentLang = (lang || 'en') as keyof typeof ui;
 const t = ui[currentLang];
-const menuItems = (t as any).menuItems || [];
+const menuItems = getMenuItems(currentLang);
 ---
 
 <Layout title={`Maple Dine | ${(t as any)['nav.menu']}`} lang={currentLang} isHome={false}>

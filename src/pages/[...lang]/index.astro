@@ -3,6 +3,7 @@ import Layout from '../../layouts/Layout.astro';
 import { MenuCard } from '../../components/MenuCard';
 import { ArticleCard } from '../../components/ArticleCard';
 import { ui } from '../../i18n/ui';
+import { getMenuItems } from '../../lib/menu';
 
 export function getStaticPaths() {
   return [
@@ -15,7 +16,7 @@ const { lang } = Astro.params;
 const currentLang = (lang || 'en') as keyof typeof ui;
 const t = ui[currentLang];
 
-const menuItems = (t as any).menuItems || [];
+const menuItems = getMenuItems(currentLang);
 const articles = (t as any).articles || [];
 
 const avatars = Array(1).fill('https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=100');

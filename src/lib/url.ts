@@ -23,6 +23,17 @@ export function assetUrl(file: string): string {
 }
 
 /**
+ * Resolve an image path coming from CMS content.
+ * Remote URLs pass through untouched; local paths (e.g. `/images/menu/x.jpg`)
+ * are prefixed with the deploy subpath just like any other public asset.
+ */
+export function mediaUrl(src: string): string {
+  if (!src) return '';
+  if (/^(?:[a-z]+:)?\/\//i.test(src) || src.startsWith('data:')) return src;
+  return assetUrl(src);
+}
+
+/**
  * Build a link for a language and an app route.
  * ('en', '/') -> `/business_restaurant_sample/`
  * ('fr', '/menu') -> `/business_restaurant_sample/fr/menu`
