@@ -1,10 +1,10 @@
 ---
+import { assetUrl } from '../../lib/url';
 // Decap CMS admin UI.
 //
 // Kept as an Astro page (not public/admin/index.html) so the dev server
 // resolves `/business_restaurant_sample/admin/` as a route. Files in `public/`
 // are only served by explicit filename in dev (`.../admin/index.html`).
-const base = import.meta.env.BASE_URL; // e.g. "/business_restaurant_sample/"
 ---
 
 <!doctype html>
@@ -14,8 +14,8 @@ const base = import.meta.env.BASE_URL; // e.g. "/business_restaurant_sample/"
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
     <title>Maple Dine CMS</title>
-    <!-- Use the deploy base so this works on GitHub Pages subpath and locally. -->
-    <link href={`${base}admin/config.yml`} type="text/yaml" rel="cms-config-url" />
+    <!-- assetUrl() joins the deploy base and path with exactly one slash. -->
+    <link href={assetUrl('admin/config.yml')} type="text/yaml" rel="cms-config-url" />
   </head>
   <body>
     <script
