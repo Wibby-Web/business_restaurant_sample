@@ -15,7 +15,7 @@ backend:
   # The Worker allowlist (ALLOWED_SITE_IDS) checks this value.
   site_domain: wibby-web.github.io
   # TODO: replace with your deployed Worker URL, e.g. https://decap-oauth.<subdomain>.workers.dev
-  base_url: https://REPLACE-ME.workers.dev
+  base_url: https://decap-oauth.meet-wibby.workers.dev
   auth_endpoint: auth
 
 # Uploads go to public/images/menu/ and are referenced as /images/menu/<file>.
